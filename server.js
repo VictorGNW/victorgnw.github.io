@@ -849,6 +849,7 @@ async function api(req, res, rota) {
       const b = lerBanco();
       const item = b.itens.find(i => i.id === Number(m[1]));
       if (!item) return responderJSON(res, 404, { erro: "Item não encontrado." });
+      if (item.status === "devolvido") return responderJSON(res, 200, { ok: true }); // já devolvido (ex.: clique duplo): não repete o registro nem reinicia o prazo de retenção
       const fotoAntiga = { foto: item.foto };
       let encerrados = 0;
       for (const p of b.pedidos) { // pedido aberto de um item já devolvido não pode ficar pendurado
